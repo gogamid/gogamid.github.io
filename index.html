@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Imron Gamidli · Software engineer</title>
+  <meta name="description" content="I'm Imron Gamidli, a software engineer. Try the Colemak-DH layout on an interactive model of my 36-key Chocofi split keyboard.">
+  <link rel="icon" href="./assets/mark.svg">
+  <script type="module" src="./assets/chocofi.js"></script>
+  <style>
+    *{box-sizing:border-box}
+    body{margin:0 auto;width:min(1080px,90%);background:#f8f8f4;color:#24271f;font:17px/1.55 system-ui,sans-serif}
+    header,header a,.name,footer{display:flex;align-items:center}
+    header,footer{justify-content:space-between;gap:14px}
+    header{padding:28px 0;border-bottom:1px solid #dcded4}
+    .name{gap:12px;letter-spacing:-.7px;font-size:21px;font-weight:680}
+    a{color:#485832;text-underline-offset:.22em}
+    header a{gap:8px;font-size:15px;text-decoration:none;font-weight:560}
+    a:hover{text-decoration:underline}
+    main{padding:clamp(34px,6vh,76px) 0}
+    h1{font-size:clamp(36px,5.6vw,65px);letter-spacing:-.055em;font-weight:630;line-height:1.08;margin:0 0 18px}
+    p{margin:0;color:#52574b;max-width:65ch;text-wrap:pretty}
+    figure{margin:24px 0 0}
+    chocofi-keyboard{display:block;width:100%;aspect-ratio:2.44}
+    figcaption{text-align:center;color:#515946;font-size:15px;margin-top:12px}
+    footer{border-top:1px solid #dcded4;padding:22px 0 28px;color:#59624d;font-size:14px;flex-wrap:wrap}
+    @media(max-width:645px){chocofi-keyboard{aspect-ratio:1/1.52}header{padding:18px 0}.name{font-size:18px;gap:8px}main{padding:32px 0}figure{margin-top:8px}figcaption{font-size:14px}body{font-size:16px}}
+  </style>
+</head>
+<body>
+  <header>
+    <div class="name"><img src="./assets/mark.svg" alt="" width="34" height="30">Imron Gamidli</div>
+    <a href="https://github.com/gogamid"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 6 2 12l6 6m8-12 6 6-6 6M14 4l-4 16"/></svg>GitHub</a>
+  </header>
+  <main>
+    <h1>My 36-key keyboard</h1>
+    <p>I'm Imron, a software engineer. I use a Chocofi split keyboard with Colemak-DH. Holding Space turns my left home row into Vim-style arrow keys. You can try it here.</p>
+    <figure>
+      <chocofi-keyboard></chocofi-keyboard>
+      <noscript>Enable JavaScript to try the keyboard.</noscript>
+      <figcaption>Click to type. Double-click <strong>Space</strong> for navigation or <strong>Enter</strong> for symbols. Click the held key to release it.</figcaption>
+    </figure>
+  </main>
+  <footer>
+    <span><a href="https://github.com/pashutk/chocofi">Chocofi</a> · <a href="https://github.com/manna-harbour/miryoku_zmk">Miryoku ZMK</a> · FLIP</span>
+    <a href="https://github.com/gogamid/gogamid.github.io">Site source</a>
+  </footer>
+</body>
+</html>
