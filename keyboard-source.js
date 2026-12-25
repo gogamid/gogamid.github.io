@@ -1,20 +1,18 @@
-const thumbs='Del Bksp Enter Tab Space Esc',alpha="Q W F P B J L U Y ' A R S T G M N E I O Z X C D V K H , . / "+thumbs
-const mods='GUI Alt Ctrl Shift',rev='Shift Ctrl Alt GUI',edit='Undo Cut Copy Paste Redo',mirror=edit+' Redo Paste Copy Cut Undo'
-const left=(a,b,c,t,x,y)=>a+' - Base Extra Tap Boot '+b+' - '+rev+' '+c+' - '+x+' '+y+' AltGr - '+t+' - - -'
-const right=(a,b,c,t,x,y)=>'Boot Tap Extra Base - '+a+' '+mods+' - '+b+' - AltGr '+x+' '+y+' - '+c+' - - - '+t
-const data={
-Base:['Colemak-DH','Select a key to inspect it. Hold a thumb key to preview a layer.',alpha,34],
-Nav:['Navigation','Hold Space with your right thumb. Use A R S T for ← ↓ ↑ →.',left('Home PgDn PgUp End Ins','← ↓ ↑ → CapsW',edit,'Del Bksp Enter','Nav','Num'),10],
-Mouse:['Mouse','Hold Tab with your right thumb. Move with A R S T and scroll with Q W F P.',left('Wh← Wh↓ Wh↑ Wh→ -','← ↓ ↑ → -',edit,'Btn3 Btn1 Btn2','Mouse','Sym'),31],
-Media:['Media','Hold Esc with your right thumb. Use the left hand for playback, lighting and Bluetooth.',left('Effect Hue Sat Bright RGB','Prev Vol− Vol+ Next Power','BT0 BT1 BT2 BT3 Out','Mute Play Stop','Media','Fun'),31],
-Num:['Numbers','Hold Backspace with your left thumb. Use the right keypad. If locked, press P for Base.',right('[ 7 8 9 ]','= 4 5 6 ;','\\ 1 2 3 `','− 0 .','Nav','Num'),17],
-Sym:['Symbols','Hold Enter with your left thumb. Use the right hand for symbols. If locked, press P for Base.',right('{ & * ( }','+ $ % ^ :','| ! @ # ~','_ ( )','Mouse','Sym'),27],
-Fun:['Function keys','Hold Delete with your left thumb. Use the right hand for F1 through F12 and system keys.',right('PrtSc F7 F8 F9 F12','ScrLk F4 F5 F6 F11','Pause F1 F2 F3 F10','Tab Space Menu','Media','Fun'),26],
-Button:['Mouse buttons','Hold Z or / and click with the opposite thumb. Release to return.',mirror+' '+mods+' - - '+rev+' '+mirror+' Btn3 Btn1 Btn2 Btn2 Btn1 Btn3',31],
-Extra:['Extra · QWERTY','Hold Space and tap U to switch. Hold Space and tap L to return to Base.',"Q W E R T Y U I O P A S D F G H J K L ' Z X C V B N M , . / "+thumbs,34],
-Tap:['Tap only','Hold Space and tap Y to switch. Dual functions are off. Check your return combo before entering.',alpha,34]}
 import * as T from 'three'
-const titles={Base:'Base',Fun:'Function',Num:'Numbers',Sym:'Symbols',Media:'Media',Nav:'Navigation',Mouse:'Mouse',Extra:'Extra',Button:'Buttons',Tap:'Tap only'}
+const titles={Base:'Base',Fun:'Function',Num:'Numbers',Sym:'Symbols',Media:'Media',Nav:'Navigation',Mouse:'Mouse',Tap:'Tap only'}
+async function load(url){
+  const response=await fetch(url,{signal:AbortSignal.timeout(2500)})
+  if(!response.ok)throw Error(response.status)
+  const layers=await response.json()
+  for(const name of Object.keys(titles)){
+    if(layers[name]?.length!==36)throw Error('Missing layer: '+name)
+  }
+  return layers
+}
+const local=()=>load(new URL('./keymap.json',import.meta.url))
+const data=location.hostname==='gogamid.github.io'
+  ? await load('https://raw.githubusercontent.com/gogamid/zmk-config/main/docs/keymap.json').catch(local)
+  : await local()
 class ChocofiKeyboard extends HTMLElement {
   connectedCallback(){
     const scope=this.shadowRoot||this.attachShadow({mode:'open'})
@@ -40,7 +38,7 @@ button:focus-visible{outline:2px solid #cae28c;outline-offset:1px}
 if(!customElements.get('chocofi-keyboard'))customElements.define('chocofi-keyboard',ChocofiKeyboard)
 function mount(scope){
 const $=q=>scope.querySelector(q), main=$('main'),canvas=$('#scene'),ctx=canvas.getContext('2d'),stage=$('#stage')
-const base=alpha.split(' '),trig={Fun:30,Num:31,Sym:32,Mouse:33,Nav:34,Media:35,Button:20},mod={10:'GUI',11:'Alt',12:'Ctrl',13:'Shift',16:'Shift',17:'Ctrl',18:'Alt',19:'GUI',21:'AltGr',28:'AltGr'}
+const base=data.Base.map(k=>k.label)
 let layer='Base',hover=-1,live=!matchMedia('(prefers-reduced-motion: reduce)').matches,w,h,mobile,unit,values,angle=.48,spread=.16,tx=0,ty=0,mx=0,my=0,bounce=0
 const root=new T.Scene(),camera=new T.OrthographicCamera(-1,1,1,-1,.1,1000),halves=[],caps=[],v=new T.Vector3()
 camera.position.z=500;camera.updateMatrixWorld()
@@ -77,9 +75,9 @@ box(0,16,2,.75,.35,'#d3ec9a')
 }
 function text(x,y,t,size,color,weight=600){ctx.fillStyle=color;ctx.font=weight+' '+size+'px Arial';ctx.textAlign='center';ctx.textBaseline='middle';ctx.fillText(t,x,y)}
 function key(i){
-let o=caps[i],a=16.6,b=o.tall?23.6:15.55,t=values[i],dual=['Base','Extra'].includes(layer),dest=Object.keys(trig).find(n=>trig[n]===i)||(i===29?'Button':'')
-let trigger=held.has(i),off=t==='-'&&!trigger,action=!!data[t],active=hover===i,pressed=down.has(i)||trigger
-let sub=dual?(dest||mod[i]):action?base[i]:''
+let o=caps[i],a=16.6,b=o.tall?23.6:15.55,t=values[i],binding=data[layer][i]
+let trigger=held.has(i),off=!t&&!trigger,active=hover===i,pressed=down.has(i)||trigger
+let sub=binding.hold||({double:'2×',toggle:'Toggle'}[binding.gesture]||'')
 if(trigger){t=held.get(i).label;sub='Held'}
 const row=Math.floor(i/10),tilt=[.255,0,-.255,0][row]
 const top=o.face||(o.face=obj(o,0,0,0))
@@ -141,8 +139,7 @@ let targets=[.48,.16,mx,my]
 let change= Math.abs(angle-targets[0])+Math.abs(spread-targets[1])+Math.abs(tx-targets[2])+Math.abs(ty-targets[3])
 if(change<.0005&&!bounce)return
 angle+=(targets[0]-angle)*.2;spread+=(targets[1]-spread)*.2;tx+=(targets[2]-tx)*.18;ty+=(targets[3]-ty)*.18;bounce=Math.max(0,bounce-.115);draw()}
-const held=new Map(),down=new Map(),buttons=[],modifierSet=new Set(Object.values(mod)),direct=new Map(Object.entries(trig).map(([k,i])=>[i,k]))
-direct.set(29,'Button')
+const held=new Map(),down=new Map(),buttons=[],modifierSet=new Set(data.Base.filter(k=>k.hold&&!k.target).map(k=>k.hold))
 let persistent='Base',pending=null,capsword=false,suppress=null
 function positionKey(o,i,a,b){
 let [x,y]=project(o,0,0,0),[u,v]=project(o,1,0,0),[l,m]=project(o,0,-1,0)
@@ -159,7 +156,7 @@ Object.assign(camera,{left:-w/2/unit,right:w/2/unit,top:h/2/unit,bottom:-h/2/uni
 draw()
 }
 function holdFor(i){
-if(layer==='Base'||layer==='Extra')return direct.get(i)||mod[i]
+if(data[layer][i].hold)return data[layer][i].hold
 return modifierSet.has(values[i])?values[i]:null
 }
 function tell(message,i,badge=message){
@@ -176,7 +173,7 @@ p.animate([{transform:'translate(-50%,10%) scale(.45)',opacity:0},{offset:.2,tra
 function refresh(){
 let previous=layer
 layer=[...held.values()].filter(o=>data[o.name]).at(-1)?.name||persistent
-values=data[layer][2].split(' ')
+values=data[layer].map(k=>k.label)
 $('#keys').setAttribute('aria-description',titles[layer]+' layer')
 if(previous!==layer&&live)bounce=1
 let tray=$('#held');tray.replaceChildren()
@@ -185,7 +182,8 @@ let b=document.createElement('button');b.textContent=(label===name?name:label+' 
 if(persistent!=='Base'){let b=document.createElement('button');b.textContent=titles[persistent]+' · Back to Base ×';b.onclick=()=>switchTo('Base');tray.append(b)}
 if(capsword){let b=document.createElement('button');b.textContent='Caps Word ×';b.onclick=()=>{capsword=false;refresh()};tray.append(b)}
 buttons.forEach((b,i)=>{
-let alt=holdFor(i),t=values[i],label=held.has(i)?'Release '+held.get(i).name:t==='-'?'Unused':data[t]?'Switch to '+titles[t]:t+(alt?' · Hold '+alt:'')
+let alt=holdFor(i),t=values[i],gesture=data[layer][i].gesture
+let label=held.has(i)?'Release '+held.get(i).name:!t?'Unused':gesture==='double'?'Double-tap for '+titles[t]:gesture==='toggle'?'Toggle '+titles[t]:(commands[t]||t)+(alt?' · Hold '+alt:'')
 b.setAttribute('aria-label',label);b.setAttribute('aria-pressed',held.has(i))})
 draw()
 }
@@ -209,12 +207,14 @@ held.set(i,{name,label:values[i]});refresh();tell('Holding '+(titles[name]||name
 }
 const shifted=Object.fromEntries(Array.from("1234567890-=[]\\;',./`").map((k,i)=>[k,"!@#$%^&*()_+{}|:\"<>?~"[i]]))
 const aliases={Enter:'\n',Space:' ',Tab:'\t','−':'-'}
-const commands={Btn1:'Left click',Btn2:'Right click',Btn3:'Middle click',Out:'Toggle output',Power:'Toggle power',PrtSc:'Print Screen',ScrLk:'Scroll Lock',Play:'Play / pause',Boot:'Bootloader',Ins:'Insert'}
+const commands={Btn1:'Left click',Btn2:'Right click',Btn3:'Middle click',Out:'Toggle USB / Bluetooth',Clear:'Forget selected pairing',Power:'Toggle power',Play:'Play / pause',Boot:'Bootloader',Ins:'Insert'}
 function tap(i){
 let t=values[i],heldMods=[...new Set([...held.values()].map(o=>o.name).filter(m=>modifierSet.has(m)))],shift=heldMods.includes('Shift')
 if(held.has(i))return release(i)
-if(data[t])return switchTo(t,i)
-if(t==='-')return tell('Unassigned',i)
+if(data[layer][i].gesture==='toggle')return switchTo(persistent===t?'Base':t,i)
+if(data[layer][i].gesture==='double')return tell('Double-tap for '+titles[t],i)
+if(!t)return tell('Unassigned',i)
+if(t==='CapsW'&&shift)return tell('Caps Lock',i)
 if(t==='CapsW'){capsword=!capsword;refresh();return tell(capsword?'Caps Word on':'Caps Word off',i)}
 if(heldMods.some(x=>x!=='Shift')||modifierSet.has(t))return tell([...heldMods,t].join(' + '),i)
 let text=aliases[t]??(t.length===1?t:null),msg=commands[t]||t
@@ -230,16 +230,19 @@ return tell(text.trim()?'Typed '+text:t,i,text.trim()||t)
 }
 tell(msg,i)
 }
+function doubleTap(i){
+if(data[layer][i].gesture==='double')switchTo(values[i],i)
+else if(holdFor(i))hold(i)
+else releaseAll()
+}
 function clickKey(i){
 if(held.has(i)){release(i);suppress={i,until:performance.now()+320};return}
 if(pending?.i===i){
 cancelTap()
-if(holdFor(i))hold(i)
-else releaseAll()
+doubleTap(i)
 return}
 flush()
-if([...down.values()].some(d=>d.long))tap(i)
-else if(holdFor(i)||held.size)pending={i,timer:setTimeout(flush,290)}
+if(data[layer][i].gesture==='double'||holdFor(i))pending={i,timer:setTimeout(flush,290)}
 else tap(i)
 }
 function start(e,i){
@@ -264,7 +267,7 @@ let j=target?Number(target.dataset.i):-1
 if(!cancel&&j>=0&&j!==i)tap(j)
 release(i,!cancel&&j>=0&&j!==i)
 }else if(!cancel&&target===buttons[i]){
-if(d.second){if(holdFor(i))hold(i);else releaseAll()}
+if(d.second)doubleTap(i)
 else clickKey(i)
 }
 draw()
