@@ -1,129 +1,16 @@
-<!doctype html>
-<html lang="en" data-theme="dark">
-<head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="color-scheme" content="dark light">
-  <title>Imron Gamidli · Software engineer</title>
-  <meta name="description" content="Imron Gamidli’s personal site. Explore my open-source tools for Kindle, Android and macOS, and try my Chocofi keyboard layout.">
-  <script>
-    try {
-      if (localStorage.getItem('theme') === 'light') document.documentElement.dataset.theme = 'light'
-    } catch {}
-  </script>
-  <link rel="icon" href="./assets/mark.svg">
-  <script type="module" src="./assets/chocofi.js"></script>
-  <style>
-    :root{color-scheme:dark;--bg:#111314;--ink:#f0f1ed;--muted:#a9afad;--line:#2b3030;--accent:#bcdf8f;--hover:#1b1f1f;--surface:#202525;--gold:#ffcc83;--blue:#94c5ff}
-    :root[data-theme=light]{color-scheme:light;--bg:#f8f9f5;--ink:#181c19;--muted:#535c58;--line:#dce1db;--accent:#436520;--hover:#eff2eb;--surface:#e9ede5;--gold:#94590b;--blue:#2468a1}
-    *{box-sizing:border-box}
-    body{width:min(946px,89%);margin:0 auto;background:var(--bg);color:var(--ink);font:16px/1.58 system-ui,sans-serif}
-    header,nav,a,button,footer,.section-title,.identity{display:flex;align-items:center}
-    header,footer,.section-title{justify-content:space-between}
-    header{padding:30px 0}
-    nav{gap:26px}
-    a,button{color:inherit;text-decoration:none}
-    button{background:transparent;cursor:pointer;justify-content:center;color:var(--ink);border:1px solid var(--line);border-radius:50%;width:43px;height:43px}
-    button:hover{background:var(--surface);color:var(--accent)}
-    :focus-visible{outline:2px solid var(--accent);outline-offset:4px}
-    #moon,[data-theme=light] #sun{display:none}
-    [data-theme=light] #moon{display:block}
-    svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.75;stroke-linecap:round;stroke-linejoin:round;flex:none}
-    .identity{gap:10px;font:600 17px ui-monospace,monospace;letter-spacing:-.7px}
-    nav a,footer a{color:var(--muted);gap:7px;font-size:15px;font-weight:500}
-    a:hover,nav a:hover,footer a:hover{color:var(--accent)}
-    .intro{padding:clamp(38px,6.5vh,85px) 0 clamp(56px,8vh,96px)}
-    h1,h2,h3,p,figure{margin:0}
-    h1{font-size:clamp(44px,7vw,80px);line-height:1.12;letter-spacing:-.066em;font-weight:670;margin:10px 0 21px}
-    .role{font:500 16px/1.4 ui-monospace,monospace;color:var(--accent)}
-    .intro p{font-size:clamp(18px,2vw,21px);line-height:1.55;max-width:57ch;color:var(--muted);letter-spacing:-.015em}
-    .intro strong{font-weight:500;color:var(--ink)}
-    h2{font-size:26px;letter-spacing:-.04em;font-weight:620;line-height:1.25}
-    .section-title{margin-bottom:19px}
-    .section-title a{gap:7px;font-size:14px;color:var(--muted)}
-    .section-title a:hover{color:var(--accent)}
-    .project{padding:21px 0;border-top:1px solid var(--line);gap:20px}
-    .project:hover h3{color:var(--accent)}
-    .project h3{color:var(--ink);font-size:19px;letter-spacing:-.025em;font-weight:600;line-height:1.4}
-    .project p,.setup p,footer{color:var(--muted)}
-    .project p{margin-top:3px}
-    .icon{width:50px;height:50px;border-radius:14px;display:grid;place-items:center;flex:none;color:var(--tone);background:var(--surface);background:color-mix(in srgb,var(--tone) 10%,var(--bg))}
-    .icon svg{width:26px;height:26px;stroke-width:1.6}
-    .open{margin-left:auto;color:var(--muted)}
-    a:hover .open{color:var(--accent)}
-    .setup{border-top:1px solid var(--line);padding:51px 0;display:grid;grid-template-columns:1fr 64%;align-items:center;gap:22px}
-    .setup p{margin-top:14px}
-    .setup small{display:block;color:var(--muted);font-size:14px;margin-top:12px}
-    .setup b{font-weight:550;color:var(--ink)}
-    chocofi-keyboard{display:block;width:100%;aspect-ratio:2.44}
-    footer{border-top:1px solid var(--line);padding:26px 0 44px;font-size:14px}
-    footer a{font-size:14px}
-    @media(max-width:1030px){.setup{grid-template-columns:1fr}.setup p{max-width:62ch}.setup{padding:35px 0}figure{max-width:690px;width:100%;margin:auto}}
-    @media(max-width:655px){header{padding:20px 0}nav{gap:16px}.identity{font-size:15px}.intro{padding:38px 0 52px}h1{font-size:clamp(36px,10.6vw,60px)}h2{font-size:22px}.project{gap:13px;align-items:flex-start}.project p{font-size:15px}.icon{width:39px;height:39px;border-radius:11px}.icon svg{width:22px;height:22px}.open{margin-top:4px;width:17px}.section-title a{font-size:13px}.setup{gap:12px}chocofi-keyboard{aspect-ratio:auto}}
-  </style>
-</head>
-<body>
-  <header>
-    <a class="identity" href="./"><img src="./assets/mark.svg" alt="" width="32" height="32">gogamid</a>
-    <nav aria-label="Profile and appearance">
-      <a href="https://github.com/gogamid">GitHub <svg viewBox="0 0 24 24" aria-hidden="true"><path id="external" d="M6 18 18 6M7 6h11v11"/></svg></a>
-      <button id="theme" type="button" aria-label="Switch to light mode" title="Switch to light mode">
-        <svg id="sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.3"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M4.93 4.93l1.42 1.42m11.3 11.3 1.42 1.42M4.93 19.07l1.42-1.42m11.3-11.3 1.42-1.42"/></svg>
-        <svg id="moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 13A9 9 0 1 1 11 3a7.5 7.5 0 0 0 10 10Z"/></svg>
-      </button>
-    </nav>
-  </header>
-  <script>
-    const page = document.documentElement
-    const toggle = document.getElementById('theme')
-    function updateLabel() {
-      toggle.title = page.dataset.theme === 'dark' ? 'Switch to light mode' : 'Switch to dark mode'
-      toggle.setAttribute('aria-label', toggle.title)
-    }
-    updateLabel()
-    toggle.addEventListener('click', () => {
-      page.dataset.theme = page.dataset.theme === 'dark' ? 'light' : 'dark'
-      updateLabel()
-      try { localStorage.setItem('theme', page.dataset.theme) } catch {}
-    })
-  </script>
-  <main>
-    <div class="intro">
-      <div class="role">Software engineer</div>
-      <h1>Imron Gamidli</h1>
-      <p>I build software with <strong>Go, TypeScript and Vue</strong>. In my spare time I write small tools for the devices I use every day, including my Kindle, Android phone and Mac.</p>
-    </div>
-    <section aria-labelledby="projects">
-      <div class="section-title">
-        <h2 id="projects">Selected projects</h2>
-        <a href="https://github.com/gogamid?tab=repositories">All repositories <svg viewBox="0 0 24 24" aria-hidden="true"><use href="#external"/></svg></a>
-      </div>
-      <a class="project" href="https://github.com/gogamid/koreader-plugins">
-        <span class="icon" style="--tone:var(--accent)"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 6Q8 3 2 5v14q6-2 10 1 4-3 10-1V5q-6-2-10 1v14"/></svg></span>
-        <div><h3>KOReader plugins</h3><p>Turn news feeds into daily EPUBs for reading offline on a Kindle.</p></div>
-        <svg class="open" viewBox="0 0 24 24" aria-hidden="true"><use href="#external"/></svg>
-      </a>
-      <a class="project" href="https://github.com/gogamid/wm-tapo">
-        <span class="icon" style="--tone:var(--gold)"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 17c0-4-4-4-4-9a7 7 0 0 1 14 0c0 5-4 5-4 9H9Zm0 3h6m-4 3h2"/></svg></span>
-        <div><h3>Tapo Local</h3><p>Control a Tapo light bulb over Wi-Fi directly from WM Keyboard on Android.</p></div>
-        <svg class="open" viewBox="0 0 24 24" aria-hidden="true"><use href="#external"/></svg>
-      </a>
-      <a class="project" href="https://github.com/gogamid/alfred-aerospace">
-        <span class="icon" style="--tone:var(--blue)"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="M12 4v16m0-8h10"/></svg></span>
-        <div><h3>Alfred for AeroSpace</h3><p>Run window management commands on macOS from the Alfred launcher.</p></div>
-        <svg class="open" viewBox="0 0 24 24" aria-hidden="true"><use href="#external"/></svg>
-      </a>
-    </section>
-    <section class="setup" aria-labelledby="keyboard">
-      <div>
-        <h2 id="keyboard">My keyboard</h2>
-        <p>I type on a 36-key Chocofi with Colemak-DH. Six thumb keys give me access to navigation, mouse controls, media, numbers, symbols and function keys. Holding Space turns my left home row into Vim-style arrow keys.</p>
-        <small>Double-click <b>Space</b> to try it. Click it again to release.</small>
-        <p><a href="https://github.com/gogamid/zmk-config#keymap">See all eight layers ↗</a></p>
-      </div>
-      <figure><chocofi-keyboard></chocofi-keyboard><noscript>Enable JavaScript to try my keyboard.</noscript></figure>
-    </section>
-  </main>
-  <footer><span>Imron Gamidli</span><a href="https://github.com/gogamid/gogamid.github.io">Site source</a></footer>
-</body>
-</html>
+<!doctype html><html lang="en" class="journal" data-theme="dark"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="description" content="Imron Gamidli, software engineer working on retail inventory management. My everyday tools and interactive Chocofi keyboard."><link rel="icon" href="assets/mark.svg"><base target="_blank"><title>Imron Gamidli · Software engineer</title>
+<script>const root=document.documentElement;try{root.dataset.theme=localStorage.theme||'dark'}catch{}</script>
+<link rel="stylesheet" href="assets/portfolio.css"><script type="module" src="assets/chocofi.js"></script></head><body>
+<header><div class="brand"><svg viewBox="0 0 34 32" width="32" height="32" fill="currentColor"><path d="M1 6h7v21H1zm11 0h21v6H19v9h7v-3h-4v-4h11v13H12z"/></svg>gogamid</div><nav><a href="https://github.com/gogamid">GitHub</a><button id="theme"></button></nav></header>
+<main id="content"><div class="opening"><small>Software engineer</small><h1>Hey, I'm <em>Imron.</em></h1><p>I build software for retail inventory management. I love tinkering with my productivity tools, especially the keyboard shortcuts I use all day.</p></div><section class="daily"><h2>What I use these days</h2><dl><div><dt><a href="#keyboard" target="_self">Chocofi</a></dt><dd>My 36-key split keyboard. I use Colemak-DH and customize the layout in ZMK.</dd></div><div><dt><a href="https://github.com/nikitabobko/AeroSpace" target="_blank">AeroSpace</a></dt><dd>It tiles windows on my Mac. I press Option and a number to switch workspaces.</dd></div><div><dt><a href="https://neovim.io/" target="_blank">Neovim</a></dt><dd>I use Neovim to write Go and TypeScript.</dd></div><div><dt><a href="https://www.superlogical.com/updates/rex-available-to-everyone" target="_blank">Rex</a></dt><dd>I've recently started using this terminal by Superlogical.</dd></div><div><dt><a href="https://tinycast.dev/" target="_blank">Tinycast</a></dt><dd>My app launcher. It's an alternative to Raycast, and I've customized quite a bit of it.</dd></div></dl></section>
+<section class="away"><h2>Away from my desk</h2><p>I play basketball and futsal. I also like to unwind with a bit of gaming.</p></section></main>
+<section class="setup" id="keyboard"><div><h2>My keyboard</h2><p>I use a 36-key Chocofi with Colemak-DH. Holding Space turns my left home row into Vim-style arrow keys.</p><p class="hint">Double-click <b>Space</b> to try it. Click again to release.</p><a href="https://github.com/gogamid/zmk-config#keymap">My ZMK configuration</a></div><chocofi-keyboard></chocofi-keyboard></section>
+<footer>Imron Gamidli<a href="https://github.com/gogamid/gogamid.github.io">Site source</a></footer>
+<script>
+const svg=path=>'<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="'+path+'"/></svg>'
+const theme=document.querySelector('#theme')
+function sync(){let light=root.dataset.theme==='light';theme.innerHTML=svg(light?'M21 13A9 9 0 1 1 11 3a7.5 7.5 0 0 0 10 10Z':'M16 12a4 4 0 1 1-8 0 4 4 0 1 1 8 0M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1 1m12 12 1 1M5 19l1-1M18 6l1-1');theme.title=light?'Switch to dark mode':'Switch to light mode';theme.setAttribute('aria-label',theme.title)}
+sync();theme.onclick=()=>{root.dataset.theme=root.dataset.theme==='light'?'dark':'light';try{localStorage.theme=root.dataset.theme}catch{}sync()}
+window.onstorage=e=>{if(e.key==='theme'){root.dataset.theme=e.newValue;sync()}}
+</script></body></html>
+
